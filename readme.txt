@@ -1,8 +1,8 @@
 === WP Verifier ===
 Contributors: Ryan Bayne
-Donate link: https://ryanbayne.uk
-Tested up to: 6.8
-Stable tag:        1.9.1
+Donate link: https://www.buymeacoffee.com/ryanbayne
+Tested up to: 6.9
+Stable tag:        1.9.2
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 Tags:              plugin check, code quality, coding standards, audit, developer tools
@@ -17,6 +17,8 @@ Most plugin checkers tell you what is wrong. WP Verifier tells you what was wron
 WP Verifier produces a **verified code quality audit trail** — a structured, hash-backed record of every issue found, every fix applied, every decision made, and every file verified. That record travels with your plugin in portable JSON files and can be shared with clients, reviewers, or team members without giving anyone wp-admin access.
 
 This makes WP Verifier useful not just for getting a plugin into the WordPress.org directory, but for the entire development lifecycle: initial audit, iterative fixing, client sign-off, and ongoing maintenance.
+
+Part of the [EvolveWP](https://evolvewp.dev) family of WordPress developer tools. Download: https://evolvewp.dev/site/products/wpverifier/
 
 = The Audit Trail =
 
@@ -117,6 +119,15 @@ To be approved in the WordPress.org plugin directory, a plugin must typically pa
 In any case, passing the checks in this tool likely helps to achieve a smooth plugin review process, but is no guarantee that a plugin will be approved in the WordPress.org plugin directory.
 
 == Changelog ==
+
+= 1.9.2 =
+
+**METADATA AND DOCS:**
+* Corrected the plugin header. Author was still the WordPress Performance Team (inherited from Plugin Check); it is now FifeCIC with the Plugin Check credit kept in the Description and in the README. Plugin URI now points at the product page.
+* Tested up to: 6.9. The plugin loads clean on WordPress 7.2 / PHP 8.3.14.
+* Donate link now points at the support page rather than a personal site.
+* README: installation no longer says to run composer install - the package includes its dependencies. Added the download link.
+* No code changes.
 
 = 1.9.1 =
 

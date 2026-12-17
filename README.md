@@ -1,8 +1,8 @@
 # WP Verifier
 
-![Version](https://img.shields.io/badge/version-1.9.1-green)
+![Version](https://img.shields.io/badge/version-1.9.2-green)
 ![License](https://img.shields.io/badge/license-GPLv2+-blue)
-![WordPress](https://img.shields.io/badge/WordPress-6.8%20tested-blue)
+![WordPress](https://img.shields.io/badge/WordPress-6.9%20tested-blue)
 
 Verified code quality audit trail and standards enforcement for WordPress plugin development.
 
@@ -77,15 +77,18 @@ The hash-based approach means the audit trail survives deploys, staging copies, 
 
 ---
 
-## Installation
+## Download and install
 
-1. Upload the `WPVerifier` folder to `/wp-content/plugins/`
-2. Run `composer install` in the plugin directory
-3. Activate via **Plugins** in WordPress admin
-4. Navigate to **Tools > WP Verifier**
-5. Select the plugin you want to verify and run a check
+**Download:** [evolvewp.dev/site/products/wpverifier/](https://evolvewp.dev/site/products/wpverifier/) - or a [GitHub release](https://github.com/FifeCIC/WPVerifier/releases/latest). The zip includes its own dependencies; **you do not need Composer**.
 
-**Requirements:** WordPress 6.3+, PHP 7.4+, Composer
+1. Download `wp-verifier-<version>.zip` and check its SHA-256 against the one published on the download page
+2. In WordPress: **Plugins > Add New > Upload Plugin**, choose the zip
+3. Activate **WP Verifier**
+4. Go to **Tools > WP Verifier**, choose the plugin you want to check and run a check
+
+**Requirements:** WordPress 6.3+, PHP 7.4+
+
+Part of the [EvolveWP](https://evolvewp.dev) family of WordPress developer tools, built by [FifeCIC](https://fifecic.scot).
 
 ---
 

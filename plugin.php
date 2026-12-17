@@ -2,12 +2,14 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Plugin Name: WP Verifier
- * Plugin URI: https://github.com/FifeCIC/WPVerifier
- * Description: WP Verifier provides checks to help plugins meet the directory requirements and follow various best practices. Based on Plugin Check by WordPress Performance Team and Plugin Review Team.
+ * Plugin URI: https://evolvewp.dev/site/products/wpverifier/
+ * Description: WP Verifier provides checks to help plugins meet the directory requirements and follow various best practices, plus a hash-backed audit trail of what was wrong, when it was fixed, and who verified it. Based on Plugin Check by the WordPress Performance Team and Plugin Review Team.
  * Requires at least: 6.3
+ * Tested up to: 6.9
  * Requires PHP: 7.4
- * Version: 1.9.1
- * Author: WordPress Performance Team and Plugin Review Team
+ * Version: 1.9.2
+ * Author: FifeCIC
+ * Author URI: https://evolvewp.dev
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain: wpverifier
@@ -18,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 use WordPress\Plugin_Check\Plugin_Main;
 
-define( 'WP_PLUGIN_CHECK_VERSION', '1.9.1' );
+define( 'WP_PLUGIN_CHECK_VERSION', '1.9.2' );
 define( 'WP_PLUGIN_CHECK_MINIMUM_PHP', '7.4' );
 define( 'WP_PLUGIN_CHECK_MAIN_FILE', __FILE__ );
 define( 'WP_PLUGIN_CHECK_PLUGIN_DIR_PATH', plugin_dir_path( WP_PLUGIN_CHECK_MAIN_FILE ) );
