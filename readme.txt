@@ -2,7 +2,7 @@
 Contributors: Ryan Bayne
 Donate link: https://ryanbayne.uk
 Tested up to: 6.8
-Stable tag:        1.9.0
+Stable tag:        1.9.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 Tags:              plugin check, code quality, coding standards, audit, developer tools
@@ -117,6 +117,14 @@ To be approved in the WordPress.org plugin directory, a plugin must typically pa
 In any case, passing the checks in this tool likely helps to achieve a smooth plugin review process, but is no guarantee that a plugin will be approved in the WordPress.org plugin directory.
 
 == Changelog ==
+
+= 1.9.1 =
+
+**EVOLVEWP IDENTITY:**
+* Added a small EvolveWP badge beside the page title, a one-line EvolveWP footer credit, and a single accent
+  stylesheet (assets/css/evolvewp-admin.css). It loads ONLY on WP Verifier's own admin screens
+  (plugins_page_wp-verifier, settings_page_plugin-check-settings) and changes nothing else in WP Admin.
+* No functional change to scanning, results, the audit trail or storage.
 
 = 1.9.0 =
 

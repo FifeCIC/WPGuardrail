@@ -60,6 +60,8 @@ final class Admin_Page {
 		add_action( 'admin_menu', array( $this, 'add_and_initialize_page' ) );
 		add_filter( 'plugin_action_links', array( $this, 'filter_plugin_action_links' ), 10, 4 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'add_jump_to_line_code_editor' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_evolvewp_identity' ) );
+		add_filter( 'admin_footer_text', array( $this, 'filter_evolvewp_admin_footer' ) );
 		add_action( 'admin_post_wp_verifier_save_ai_config', array( $this, 'save_ai_config' ) );
 		add_action( 'admin_action_wp_verifier_setup', array( $this, 'render_setup_wizard' ) );
 
@@ -126,6 +128,63 @@ final class Admin_Page {
 		
 		$asset_manager = new \WordPress\Plugin_Check\Assets\Asset_Manager( $this->ajax_manager );
 		$asset_manager->enqueue_for_tab( $current_tab );
+	}
+
+	/**
+	 * Loads the small EvolveWP admin identity stylesheet, on this plugin's own screens only.
+	 *
+	 * @since 1.9.1
+	 */
+	public function enqueue_evolvewp_identity() {
+		if ( ! $this->is_evolvewp_screen() ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'evolvewp-admin-identity',
+			WP_PLUGIN_CHECK_PLUGIN_DIR_URL . 'assets/css/evolvewp-admin.css',
+			array(),
+			WP_PLUGIN_CHECK_VERSION
+		);
+	}
+
+	/**
+	 * Whether the current admin screen is one of WP Verifier's own screens.
+	 *
+	 * On anything else the plugin leaves WP Admin alone — the EvolveWP badge,
+	 * accent and footer credit only ever appear here.
+	 *
+	 * @since 1.9.1
+	 *
+	 * @return bool
+	 */
+	private function is_evolvewp_screen() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen ) {
+			return false;
+		}
+
+		return in_array(
+			$screen->id,
+			array( 'plugins_page_wp-verifier', 'settings_page_plugin-check-settings' ),
+			true
+		);
+	}
+
+	/**
+	 * Adds a one-line EvolveWP footer credit — on this plugin's own screens only.
+	 *
+	 * @since 1.9.1
+	 *
+	 * @param string $text Existing footer text.
+	 * @return string
+	 */
+	public function filter_evolvewp_admin_footer( $text ) {
+		if ( ! $this->is_evolvewp_screen() ) {
+			return $text;
+		}
+
+		return '<span class="ewp-admin-footer">Part of the <a href="https://evolvewp.dev" target="_blank" rel="noopener">EvolveWP</a> family. Built by <a href="https://fifecic.scot" target="_blank" rel="noopener">FifeCIC</a>.</span>';
 	}
 
 	/**
@@ -255,7 +314,7 @@ final class Admin_Page {
 			$page_title .= ': ' . esc_html( $last_plugin['name'] );
 		}
 		
-		echo '<h1>' . esc_html( $page_title ) . '</h1>';
+		echo '<h1>' . esc_html( $page_title ) . ' <a class="ewp-badge" href="https://evolvewp.dev" target="_blank" rel="noopener"><span class="ewp-badge__dot" aria-hidden="true"></span>EvolveWP</a></h1>';
 		
 		if ( isset( $_GET['ignored'] ) && '1' === $_GET['ignored'] ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Issue ignored successfully. Run a new scan to see updated results.', 'wpverifier' ) . '</p></div>';

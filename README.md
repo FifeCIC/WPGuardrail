@@ -1,6 +1,6 @@
 # WP Verifier
 
-![Version](https://img.shields.io/badge/version-1.9.0-green)
+![Version](https://img.shields.io/badge/version-1.9.1-green)
 ![License](https://img.shields.io/badge/license-GPLv2+-blue)
 ![WordPress](https://img.shields.io/badge/WordPress-6.8%20tested-blue)
 
